@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #04070f;
+  --color-navy-950: #060b19;
+  --color-navy-900: #0b1224;
+  --color-navy-800: #111c38;
+  --color-navy-700: #1c2c52;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #04070f;
+  --surface-card: rgba(10, 17, 35, 0.72);
+  --surface-card-strong: rgba(12, 20, 42, 0.88);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glow: rgba(139, 92, 246, 0.45);
+  --accent-indigo: #4f46e5;
+  --accent-violet: #7c3aed;
+  --accent-fuchsia: #a855f7;
+  --accent-cyan: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: #f1f5f9;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Offset anchor jumps so sticky navbar never hides section headings */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04070f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #312e81 0%, #6d28d9 100%);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4f46e5 0%, #9333ea 100%);
+}
+
+/* Architectural subtle background grid */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Glass surface card */
+.glass-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.045),
+    0 20px 50px -28px rgba(2, 6, 23, 0.85);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(139, 92, 246, 0.42);
+  background: rgba(14, 22, 46, 0.82);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 24px 60px -24px rgba(79, 70, 229, 0.35);
+}
+
+/* Primary glowing gradient button */
+.btn-glow {
+  position: relative;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.32) inset,
+    0 10px 30px -10px rgba(124, 58, 237, 0.65);
+  transition: transform 0.22s ease, box-shadow 0.25s ease, filter 0.22s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 1px rgba(196, 181, 253, 0.48) inset,
+    0 14px 36px -8px rgba(124, 58, 237, 0.85),
+    0 0 24px -4px rgba(56, 189, 248, 0.28);
+}
+
+.btn-glow:active {
+  transform: translateY(0);
+}
+
+/* Gradient headline accent */
+.text-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, #c4b5fd 38%, #818cf8 70%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(120deg, #a78bfa 0%, #c084fc 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ambient orb drifting keyframes (subtle, GPU-composited) */
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes driftSlowReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.05);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes shimmerLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drift {
+  animation: driftSlow 18s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: driftSlowReverse 22s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-float-gentle-delayed {
+  animation: floatGentle 7s ease-in-out 1.4s infinite;
+}
+
+.animate-caret {
+  animation: blinkCursor 1s steps(1) infinite;
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  animation: shimmerLine 3.6s ease-in-out infinite;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-drift,
+  .animate-drift-reverse,
+  .animate-float-gentle,
+  .animate-float-gentle-delayed,
+  .animate-caret,
+  .shimmer-bar::after {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Clean print rules for Resume Preview modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 24px !important;
+  }
+}
